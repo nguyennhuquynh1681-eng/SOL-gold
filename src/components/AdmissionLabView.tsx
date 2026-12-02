@@ -226,36 +226,76 @@ export function AdmissionLabView() {
 
   return (
     <div className="space-y-6">
-      <header className="border-b border-[#E1DCD0] pb-5 space-y-4">
-        <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#242422]">
-            Admission Lab
-          </h1>
-          <p className="text-sm text-[#59554D] mt-1">
-            Quy trình mô phỏng chiến lược xét tuyển theo từng bước, sử dụng trực tiếp điểm số từ Hồ sơ của {profile.fullName}.
-          </p>
-        </div>
-
-        <nav className="flex flex-wrap gap-1.5" aria-label="Các bước trong Admission Lab">
-          {stepButtons.map((b) => {
-            const StepIcon = b.icon;
-            return (
-              <button
-                key={b.id}
-                type="button"
-                onClick={() => setStep(b.id)}
-                className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap inline-flex items-center gap-1.5 ${
-                  step === b.id
-                    ? 'bg-[#C8433B] border-[#C8433B] text-white shadow-xs'
-                    : 'bg-white border-[#E1DCD0] text-[#59554D] hover:text-[#242422] hover:border-[#6A8D73]'
-                }`}
+      <header className="bg-white border border-[#DDD4C3] rounded-2xl overflow-hidden shadow-[0_6px_24px_-12px_rgba(31,30,28,0.1)]">
+        <div className="h-2 w-full bg-[#1B5E80]" />
+        <div className="p-6 sm:p-7 bg-[#E0EFF7]/55 space-y-5">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="flex items-center gap-5">
+              <svg
+                width="76"
+                height="76"
+                viewBox="0 0 76 76"
+                fill="none"
+                aria-hidden="true"
+                className="hidden sm:block shrink-0"
               >
-                <StepIcon className="w-3.5 h-3.5 shrink-0" />
-                <span>{b.label}</span>
-              </button>
-            );
-          })}
-        </nav>
+                <rect x="2" y="2" width="72" height="72" rx="18" fill="#FFFFFF" stroke="#98C4DA" strokeWidth="1.5" />
+                <path d="M31 18H45M33 18V31L20 53C19 55 20.5 58 23 58H53C55.5 58 57 55 56 53L43 31V18" stroke="#1B5E80" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M24 47H52L55 53C55.5 54 54.8 56 53 56H23C21.2 56 20.5 54 21 53L24 47Z" fill="#C8433B" fillOpacity="0.88" />
+                <circle cx="35" cy="40" r="2.5" fill="#1B5E80" />
+                <circle cx="42" cy="36" r="2" fill="#C26D18" />
+              </svg>
+              <div>
+                <div className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#1B5E80]">
+                  CHẶNG 03 · PHÒNG THÍ NGHIỆM CHIẾN LƯỢC
+                </div>
+                <h1 className="font-display text-2xl sm:text-4xl font-bold text-[#1F1E1C] mt-1">
+                  Admission Lab
+                </h1>
+                <p className="text-sm font-medium text-[#4E4A42] mt-1">
+                  Mô phỏng kịch bản và cân đối nguyện vọng trực tiếp từ điểm số của <strong className="text-[#1F1E1C]">{profile.fullName}</strong>.
+                </p>
+              </div>
+            </div>
+
+            {/* Scannable Score Strip */}
+            <div className="grid grid-cols-3 gap-2 shrink-0">
+              <div className="bg-white border border-[#98C4DA] rounded-xl px-3 py-2 text-center">
+                <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#1B5E80]">THPT</div>
+                <div className="text-lg font-mono-num font-extrabold text-[#1F1E1C]">{profile.estimatedExamScore}</div>
+              </div>
+              <div className="bg-white border border-[#98C4DA] rounded-xl px-3 py-2 text-center">
+                <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#1B5E80]">ĐGNL</div>
+                <div className="text-lg font-mono-num font-extrabold text-[#1F1E1C]">{profile.estimatedDgnlScore}</div>
+              </div>
+              <div className="bg-white border border-[#98C4DA] rounded-xl px-3 py-2 text-center">
+                <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#1B5E80]">IELTS</div>
+                <div className="text-lg font-mono-num font-extrabold text-[#1F1E1C]">{profile.ieltsScore || '—'}</div>
+              </div>
+            </div>
+          </div>
+
+          <nav className="flex flex-wrap gap-2 pt-2 border-t border-[#98C4DA]/50" aria-label="Các bước trong Admission Lab">
+            {stepButtons.map((b) => {
+              const StepIcon = b.icon;
+              return (
+                <button
+                  key={b.id}
+                  type="button"
+                  onClick={() => setStep(b.id)}
+                  className={`px-3.5 py-2 text-xs font-bold rounded-xl border transition-colors whitespace-nowrap inline-flex items-center gap-1.5 ${
+                    step === b.id
+                      ? 'bg-[#1B5E80] border-[#1B5E80] text-white shadow-xs'
+                      : 'bg-white border-[#DDD4C3] text-[#4E4A42] hover:text-[#1F1E1C] hover:border-[#1B5E80]'
+                  }`}
+                >
+                  <StepIcon className="w-3.5 h-3.5 shrink-0" />
+                  <span>{b.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
       </header>
 
       {/* STEP 1: NORMALIZE */}

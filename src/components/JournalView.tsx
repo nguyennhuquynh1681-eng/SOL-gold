@@ -142,53 +142,74 @@ export function JournalView() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#EAE7E1] pb-5">
-        <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#292927]">
-            Nhật ký quyết định
-          </h1>
-          <p className="text-sm text-[#68645D] mt-1">
-            Ghi lại lý do chọn hoặc loại bỏ, so sánh ưu nhược điểm và theo dõi trạng thái cân nhắc qua thời gian.
-          </p>
-        </div>
+      <header className="bg-white border border-[#DDD4C3] rounded-2xl overflow-hidden shadow-[0_6px_24px_-12px_rgba(31,30,28,0.1)]">
+        <div className="h-2 w-full bg-[#853459]" />
+        <div className="p-6 sm:p-7 bg-[#F6E5EE]/55 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="flex items-center gap-5">
+            <svg
+              width="76"
+              height="76"
+              viewBox="0 0 76 76"
+              fill="none"
+              aria-hidden="true"
+              className="hidden sm:block shrink-0"
+            >
+              <rect x="2" y="2" width="72" height="72" rx="18" fill="#FFFFFF" stroke="#D6A6BD" strokeWidth="1.5" />
+              <rect x="20" y="17" width="36" height="42" rx="6" fill="#F6E5EE" stroke="#853459" strokeWidth="2" />
+              <path d="M28 29H48M28 37H48M28 45H40" stroke="#853459" strokeWidth="2.2" strokeLinecap="round" />
+              <circle cx="51" cy="49" r="7" fill="#C8433B" stroke="#FFFFFF" strokeWidth="2" />
+            </svg>
+            <div>
+              <div className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#853459]">
+                CHẶNG 04 · PHẢN CHIẾU & SO SÁNH
+              </div>
+              <h1 className="font-display text-2xl sm:text-4xl font-bold text-[#1F1E1C] mt-1">
+                Nhật ký quyết định
+              </h1>
+              <p className="text-sm font-medium text-[#4E4A42] mt-1">
+                Lưu lý do chọn hoặc loại bỏ, so sánh ưu nhược điểm và đo mức độ tự tin của bạn.
+              </p>
+            </div>
+          </div>
 
-        <div className="flex items-center bg-white p-1 rounded-xl border border-[#E1DCD0] self-start sm:self-auto">
-          <button
-            type="button"
-            onClick={() => setActiveTab('entries')}
-            className={`px-3 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap inline-flex items-center gap-1.5 ${
-              activeTab === 'entries'
-                ? 'bg-[#2E5A44] text-white'
-                : 'text-[#59554D] hover:text-[#242422]'
-            }`}
-          >
-            <PenLine className="w-3.5 h-3.5" />
-            <span>Nhật ký lựa chọn</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('compare')}
-            className={`px-3 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap inline-flex items-center gap-1.5 ${
-              activeTab === 'compare'
-                ? 'bg-[#2E5A44] text-white'
-                : 'text-[#59554D] hover:text-[#242422]'
-            }`}
-          >
-            <Scale className="w-3.5 h-3.5" />
-            <span>So sánh ưu nhược điểm</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('overload')}
-            className={`px-3 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap inline-flex items-center gap-1.5 ${
-              activeTab === 'overload'
-                ? 'bg-[#2E5A44] text-white'
-                : 'text-[#59554D] hover:text-[#242422]'
-            }`}
-          >
-            <Activity className="w-3.5 h-3.5" />
-            <span>Chỉ số cân nhắc</span>
-          </button>
+          <div className="flex flex-wrap items-center bg-white p-1.5 rounded-xl border border-[#DDD4C3] self-start lg:self-auto shrink-0">
+            <button
+              type="button"
+              onClick={() => setActiveTab('entries')}
+              className={`px-3 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap inline-flex items-center gap-1.5 ${
+                activeTab === 'entries'
+                  ? 'bg-[#853459] text-white shadow-xs'
+                  : 'text-[#4E4A42] hover:text-[#1F1E1C]'
+              }`}
+            >
+              <PenLine className="w-3.5 h-3.5" />
+              <span>Nhật ký lựa chọn</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('compare')}
+              className={`px-3 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap inline-flex items-center gap-1.5 ${
+                activeTab === 'compare'
+                  ? 'bg-[#853459] text-white shadow-xs'
+                  : 'text-[#4E4A42] hover:text-[#1F1E1C]'
+              }`}
+            >
+              <Scale className="w-3.5 h-3.5" />
+              <span>So sánh ưu nhược điểm</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('overload')}
+              className={`px-3 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap inline-flex items-center gap-1.5 ${
+                activeTab === 'overload'
+                  ? 'bg-[#853459] text-white shadow-xs'
+                  : 'text-[#4E4A42] hover:text-[#1F1E1C]'
+              }`}
+            >
+              <Activity className="w-3.5 h-3.5" />
+              <span>Chỉ số cân nhắc</span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -424,40 +445,40 @@ export function JournalView() {
         <div className="space-y-6">
           {/* Max 4 highlighted metrics */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white border border-[#E1DCD0] rounded-2xl p-5">
-              <div className="flex items-center justify-between text-xs text-[#59554D]">
-                <span>Phương án cân nhắc</span>
-                <Layers className="w-4 h-4 text-[#6A8D73]" />
+            <div className="bg-white border border-[#DDD4C3] rounded-2xl p-5">
+              <div className="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-[#1B5E80]">
+                <span>Phương án</span>
+                <Layers className="w-4 h-4 text-[#1B5E80]" />
               </div>
-              <div className="text-2xl font-mono-num font-semibold text-[#242422] mt-1.5">
+              <div className="text-3xl font-mono-num font-extrabold text-[#1F1E1C] mt-1.5">
                 {activeOptionsCount}
               </div>
             </div>
-            <div className="bg-white border border-[#E1DCD0] rounded-2xl p-5">
-              <div className="flex items-center justify-between text-xs text-[#59554D]">
+            <div className="bg-white border border-[#DDD4C3] rounded-2xl p-5">
+              <div className="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-[#853459]">
                 <span>Thay đổi gần đây</span>
-                <RefreshCw className="w-4 h-4 text-[#6A8D73]" />
+                <RefreshCw className="w-4 h-4 text-[#853459]" />
               </div>
-              <div className="text-2xl font-mono-num font-semibold text-[#242422] mt-1.5">
-                {totalRecentChanges} lần
+              <div className="text-3xl font-mono-num font-extrabold text-[#1F1E1C] mt-1.5">
+                {totalRecentChanges} <span className="text-sm font-bold text-[#767065]">lần</span>
               </div>
             </div>
-            <div className="bg-[#FAE8E5]/60 border border-[#C8433B]/30 rounded-2xl p-5">
-              <div className="flex items-center justify-between text-xs text-[#C8433B] font-medium">
-                <span>Mức phân vân TB</span>
+            <div className="bg-[#FCE9E6] border border-[#C8433B]/40 rounded-2xl p-5">
+              <div className="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-[#C8433B]">
+                <span>Phân vân TB</span>
                 <HelpCircle className="w-4 h-4 text-[#C8433B]" />
               </div>
-              <div className="text-2xl font-mono-num font-semibold text-[#C8433B] mt-1.5">
-                {avgHesitation}/5
+              <div className="text-3xl font-mono-num font-extrabold text-[#C8433B] mt-1.5">
+                {avgHesitation}<span className="text-base">/5</span>
               </div>
             </div>
-            <div className="bg-[#E3EFE6]/70 border border-[#6A8D73]/40 rounded-2xl p-5">
-              <div className="flex items-center justify-between text-xs text-[#2E5A44] font-medium">
-                <span>Mức tự tin TB</span>
-                <CheckCircle2 className="w-4 h-4 text-[#2E5A44]" />
+            <div className="bg-[#E0F2EA] border border-[#1E6B4B]/40 rounded-2xl p-5">
+              <div className="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-[#1E6B4B]">
+                <span>Tự tin TB</span>
+                <CheckCircle2 className="w-4 h-4 text-[#1E6B4B]" />
               </div>
-              <div className="text-2xl font-mono-num font-semibold text-[#2E5A44] mt-1.5">
-                {avgConfidence}/5
+              <div className="text-3xl font-mono-num font-extrabold text-[#144D35] mt-1.5">
+                {avgConfidence}<span className="text-base">/5</span>
               </div>
             </div>
           </div>

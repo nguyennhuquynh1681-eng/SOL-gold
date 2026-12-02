@@ -159,64 +159,85 @@ export function ProfileView() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#EAE7E1] pb-5">
-        <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#292927]">
-            Hồ sơ của tôi
-          </h1>
-          <p className="text-sm text-[#68645D] mt-1">
-            Thấu hiểu năng lực, điều kiện thực tế và định hướng cá nhân từng bước một.
-          </p>
-        </div>
+      <header className="bg-white border border-[#DDD4C3] rounded-2xl overflow-hidden shadow-[0_6px_24px_-12px_rgba(31,30,28,0.1)]">
+        <div className="h-2 w-full bg-[#1E6B4B]" />
+        <div className="p-6 sm:p-7 bg-[#E0F2EA]/50 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="flex items-center gap-5">
+            <svg
+              width="76"
+              height="76"
+              viewBox="0 0 76 76"
+              fill="none"
+              aria-hidden="true"
+              className="hidden sm:block shrink-0"
+            >
+              <rect x="2" y="2" width="72" height="72" rx="18" fill="#FFFFFF" stroke="#9ACBB5" strokeWidth="1.5" />
+              <circle cx="38" cy="28" r="11" fill="#1E6B4B" />
+              <path d="M20 58C20 48.0589 28.0589 40 38 40C47.9411 40 56 48.0589 56 58" fill="#C8433B" />
+              <circle cx="57" cy="20" r="6" fill="#FDF1DC" stroke="#C26D18" strokeWidth="2" />
+            </svg>
+            <div>
+              <div className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#1E6B4B]">
+                CHẶNG 01 · THẤU HIỂU BẢN THÂN
+              </div>
+              <h1 className="font-display text-2xl sm:text-4xl font-bold text-[#1F1E1C] mt-1">
+                Hồ sơ của tôi
+              </h1>
+              <p className="text-sm font-medium text-[#4E4A42] mt-1">
+                Cập nhật điểm số, thế mạnh và khảo sát để cá nhân hóa toàn bộ gợi ý.
+              </p>
+            </div>
+          </div>
 
-        <div className="flex items-center bg-white p-1 rounded-xl border border-[#E2DDD3] self-start sm:self-auto">
-          <button
-            type="button"
-            onClick={() => setActiveTab('profile')}
-            className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap inline-flex items-center gap-1.5 ${
-              activeTab === 'profile'
-                ? 'bg-[#2E5A44] text-white'
-                : 'text-[#59554D] hover:text-[#242422]'
-            }`}
-          >
-            <UserCheck className="w-3.5 h-3.5" />
-            <span>Hồ sơ cá nhân</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('survey')}
-            className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap inline-flex items-center gap-1.5 ${
-              activeTab === 'survey'
-                ? 'bg-[#2E5A44] text-white'
-                : 'text-[#59554D] hover:text-[#242422]'
-            }`}
-          >
-            <ClipboardList className="w-3.5 h-3.5" />
-            <span>Khảo sát định hướng</span>
-          </button>
+          <div className="flex items-center bg-white p-1.5 rounded-xl border border-[#DDD4C3] self-start lg:self-auto shrink-0">
+            <button
+              type="button"
+              onClick={() => setActiveTab('profile')}
+              className={`px-3.5 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap inline-flex items-center gap-1.5 ${
+                activeTab === 'profile'
+                  ? 'bg-[#1E6B4B] text-white shadow-xs'
+                  : 'text-[#4E4A42] hover:text-[#1F1E1C]'
+              }`}
+            >
+              <UserCheck className="w-3.5 h-3.5" />
+              <span>Hồ sơ cá nhân</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('survey')}
+              className={`px-3.5 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap inline-flex items-center gap-1.5 ${
+                activeTab === 'survey'
+                  ? 'bg-[#1E6B4B] text-white shadow-xs'
+                  : 'text-[#4E4A42] hover:text-[#1F1E1C]'
+              }`}
+            >
+              <ClipboardList className="w-3.5 h-3.5" />
+              <span>Khảo sát định hướng</span>
+            </button>
+          </div>
         </div>
       </header>
 
       {savedToast && (
-        <div className="p-3.5 rounded-xl bg-[#E8EEE5] border border-[#758B72]/40 text-sm text-[#405B46] flex items-center gap-2">
+        <div className="p-3.5 rounded-xl bg-[#E0F2EA] border border-[#1E6B4B]/40 text-sm font-bold text-[#144D35] flex items-center gap-2">
           <Check className="w-4 h-4 shrink-0" />
           <span>{savedToast}</span>
         </div>
       )}
 
       {activeTab === 'profile' && (
-        <div className="bg-white border border-[#EAE7E1] rounded-2xl p-6 sm:p-8 space-y-6">
+        <div className="bg-white border border-[#DDD4C3] rounded-2xl p-6 sm:p-8 space-y-6 shadow-[0_4px_20px_-10px_rgba(31,30,28,0.08)]">
           {/* Step switcher */}
-          <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-[#EAE7E1]">
+          <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-[#DDD4C3]">
             {stepTitles.map((title, idx) => (
               <button
                 key={title}
                 type="button"
                 onClick={() => setFormStep(idx as 0 | 1 | 2)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
+                className={`px-3.5 py-2 text-xs font-bold rounded-xl border transition-colors ${
                   formStep === idx
-                    ? 'bg-[#C2413B] border-[#C2413B] text-white'
-                    : 'bg-[#FCFBF8] border-[#E2DDD3] text-[#5C5850] hover:text-[#242422]'
+                    ? 'bg-[#1E6B4B] border-[#1E6B4B] text-white shadow-xs'
+                    : 'bg-[#FAF6EE] border-[#DDD4C3] text-[#4E4A42] hover:text-[#1F1E1C] hover:border-[#1E6B4B]'
                 }`}
               >
                 {title}
@@ -375,7 +396,7 @@ export function ProfileView() {
           {formStep === 1 && (
             <div className="space-y-6">
               <div>
-                <label className="block text-xs font-medium text-[#292927] mb-2">
+                <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#1E6B4B] mb-2">
                   Sở thích & Mối quan tâm nổi bật
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -386,10 +407,10 @@ export function ProfileView() {
                         key={item}
                         type="button"
                         onClick={() => toggleListValue('interests', item)}
-                        className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
+                        className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors ${
                           active
-                            ? 'bg-[#E8EEE5] border-[#758B72] text-[#405B46]'
-                            : 'bg-white border-[#EAE7E1] text-[#68645D] hover:text-[#292927]'
+                            ? 'bg-[#1E6B4B] border-[#1E6B4B] text-white'
+                            : 'bg-[#FAF6EE] border-[#DDD4C3] text-[#4E4A42] hover:text-[#1F1E1C] hover:border-[#1E6B4B]'
                         }`}
                       >
                         {item}
@@ -400,7 +421,7 @@ export function ProfileView() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#292927] mb-2">
+                <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#1E6B4B] mb-2">
                   Năng lực cá nhân hiện có
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -411,10 +432,10 @@ export function ProfileView() {
                         key={item}
                         type="button"
                         onClick={() => toggleListValue('skills', item)}
-                        className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
+                        className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors ${
                           active
-                            ? 'bg-[#E8EEE5] border-[#758B72] text-[#405B46]'
-                            : 'bg-white border-[#EAE7E1] text-[#68645D] hover:text-[#292927]'
+                            ? 'bg-[#1E6B4B] border-[#1E6B4B] text-white'
+                            : 'bg-[#FAF6EE] border-[#DDD4C3] text-[#4E4A42] hover:text-[#1F1E1C] hover:border-[#1E6B4B]'
                         }`}
                       >
                         {item}
@@ -425,7 +446,7 @@ export function ProfileView() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#292927] mb-1.5">
+                <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#1E6B4B] mb-1.5">
                   Định hướng nghề nghiệp hoặc băn khoăn hiện tại (không bắt buộc)
                 </label>
                 <textarea
@@ -433,7 +454,7 @@ export function ProfileView() {
                   value={draft.careerDirection}
                   onChange={(e) => setDraft({ ...draft, careerDirection: e.target.value })}
                   placeholder="Ví dụ: Đang cân nhắc giữa Công nghệ thông tin và Kinh tế số..."
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#EAE7E1] rounded-lg focus:outline-none focus:border-[#758B72]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#FAF6EE]/50 border border-[#DDD4C3] rounded-lg focus:outline-none focus:border-[#1E6B4B] focus:bg-white"
                 />
               </div>
             </div>
@@ -442,9 +463,9 @@ export function ProfileView() {
           {formStep === 2 && (
             <div className="space-y-6">
               <div>
-                <label className="flex items-center gap-1.5 text-xs font-medium text-[#242422] mb-2">
+                <label className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#C8433B] mb-2">
                   <Wallet className="w-3.5 h-3.5 text-[#C8433B]" />
-                  <span>Mức chi phí học đại học dự kiến mỗi năm (bao gồm học phí & sinh hoạt cơ bản)</span>
+                  <span>Mức chi phí học đại học dự kiến mỗi năm (bao gồm học phí & sinh hoạt)</span>
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {(
@@ -458,10 +479,10 @@ export function ProfileView() {
                       key={opt}
                       type="button"
                       onClick={() => setDraft({ ...draft, financialCondition: opt })}
-                      className={`p-3.5 text-left rounded-xl border text-xs font-medium transition-colors ${
+                      className={`p-4 text-left rounded-xl border text-xs font-bold transition-colors ${
                         draft.financialCondition === opt
-                          ? 'bg-[#E3EFE6] border-[#2E5A44] text-[#2E5A44]'
-                          : 'bg-white border-[#E1DCD0] text-[#59554D] hover:text-[#242422]'
+                          ? 'bg-[#E0F2EA] border-[#1E6B4B] text-[#144D35]'
+                          : 'bg-[#FAF6EE]/60 border-[#DDD4C3] text-[#4E4A42] hover:text-[#1F1E1C]'
                       }`}
                     >
                       {opt}
@@ -471,8 +492,8 @@ export function ProfileView() {
               </div>
 
               <div>
-                <label className="flex items-center gap-1.5 text-xs font-medium text-[#242422] mb-2">
-                  <MapPin className="w-3.5 h-3.5 text-[#2E5A44]" />
+                <label className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#1E6B4B] mb-2">
+                  <MapPin className="w-3.5 h-3.5 text-[#1E6B4B]" />
                   <span>Khu vực mong muốn theo học</span>
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -488,10 +509,10 @@ export function ProfileView() {
                       key={reg}
                       type="button"
                       onClick={() => setDraft({ ...draft, preferredRegion: reg })}
-                      className={`p-3 text-center rounded-xl border text-xs font-medium transition-colors ${
+                      className={`p-3 text-center rounded-xl border text-xs font-bold transition-colors ${
                         draft.preferredRegion === reg
-                          ? 'bg-[#E3EFE6] border-[#2E5A44] text-[#2E5A44]'
-                          : 'bg-white border-[#E1DCD0] text-[#59554D] hover:text-[#242422]'
+                          ? 'bg-[#E0F2EA] border-[#1E6B4B] text-[#144D35]'
+                          : 'bg-[#FAF6EE]/60 border-[#DDD4C3] text-[#4E4A42] hover:text-[#1F1E1C]'
                       }`}
                     >
                       {reg}
@@ -503,13 +524,13 @@ export function ProfileView() {
           )}
 
           {/* Step controls */}
-          <div className="pt-5 border-t border-[#EAE7E1] flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-5 border-t border-[#DDD4C3] flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               {formStep > 0 && (
                 <button
                   type="button"
                   onClick={() => setFormStep((formStep - 1) as 0 | 1 | 2)}
-                  className="px-4 py-2 text-sm font-medium border border-[#EAE7E1] rounded-lg text-[#68645D] hover:text-[#292927] inline-flex items-center gap-1.5"
+                  className="px-4 py-2 text-sm font-bold border border-[#DDD4C3] rounded-lg text-[#4E4A42] hover:text-[#1F1E1C] inline-flex items-center gap-1.5"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Quay lại</span>
@@ -519,7 +540,7 @@ export function ProfileView() {
                 <button
                   type="button"
                   onClick={() => setFormStep((formStep + 1) as 0 | 1 | 2)}
-                  className="px-3 py-2 text-sm font-medium text-[#68645D] hover:text-[#292927]"
+                  className="px-3 py-2 text-sm font-bold text-[#4E4A42] hover:text-[#1F1E1C]"
                 >
                   Bỏ qua bước này
                 </button>
@@ -530,7 +551,7 @@ export function ProfileView() {
               <button
                 type="button"
                 onClick={() => handleSaveStep()}
-                className="px-4 py-2 text-sm font-medium border border-[#758B72] text-[#405B46] hover:bg-[#E8EEE5]/50 rounded-lg transition-colors"
+                className="px-4 py-2 text-sm font-bold border border-[#1E6B4B] text-[#1E6B4B] hover:bg-[#E0F2EA] rounded-lg transition-colors"
               >
                 Lưu
               </button>
@@ -538,7 +559,7 @@ export function ProfileView() {
                 <button
                   type="button"
                   onClick={() => handleSaveStep((formStep + 1) as 0 | 1 | 2)}
-                  className="px-4 py-2 text-sm font-medium bg-[#C2413B] hover:bg-[#A6322D] text-white rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-xs"
+                  className="px-4 py-2 text-sm font-bold bg-[#C8433B] hover:bg-[#A32F28] text-white rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-xs"
                 >
                   <span>Lưu & Tiếp tục</span>
                   <ArrowRight className="w-4 h-4" />
@@ -550,7 +571,7 @@ export function ProfileView() {
                     handleSaveStep();
                     setActiveNav('explore');
                   }}
-                  className="px-4 py-2 text-sm font-medium bg-[#C2413B] hover:bg-[#A6322D] text-white rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-xs"
+                  className="px-4 py-2 text-sm font-bold bg-[#C8433B] hover:bg-[#A32F28] text-white rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-xs"
                 >
                   <span>Lưu & Sang Khám phá</span>
                   <ArrowRight className="w-4 h-4" />

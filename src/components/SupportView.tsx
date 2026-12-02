@@ -64,46 +64,69 @@ export function SupportView() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#EAE7E1] pb-5">
-        <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#292927]">
-            Đồng hành cùng bạn
-          </h1>
-          <p className="text-sm text-[#68645D] mt-1">
-            Phòng tư vấn ảo tương tác theo chủ đề, lịch gặp giáo viên cố vấn và tài liệu tham khảo.
-          </p>
-        </div>
+      <header className="bg-white border border-[#DDD4C3] rounded-2xl overflow-hidden shadow-[0_6px_24px_-12px_rgba(31,30,28,0.1)]">
+        <div className="h-2 w-full bg-[#4B6E28]" />
+        <div className="p-6 sm:p-7 bg-[#EAF3DF]/65 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="flex items-center gap-5">
+            <svg
+              width="76"
+              height="76"
+              viewBox="0 0 76 76"
+              fill="none"
+              aria-hidden="true"
+              className="hidden sm:block shrink-0"
+            >
+              <rect x="2" y="2" width="72" height="72" rx="18" fill="#FFFFFF" stroke="#B7CE9E" strokeWidth="1.5" />
+              <rect x="16" y="20" width="32" height="22" rx="8" fill="#4B6E28" />
+              <rect x="28" y="34" width="32" height="22" rx="8" fill="#C8433B" stroke="#FFFFFF" strokeWidth="2" />
+              <circle cx="38" cy="45" r="2.2" fill="#FFFFFF" />
+              <circle cx="44" cy="45" r="2.2" fill="#FFFFFF" />
+              <circle cx="50" cy="45" r="2.2" fill="#FFFFFF" />
+            </svg>
+            <div>
+              <div className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#4B6E28]">
+                CHẶNG 05 · CỐ VẤN & ĐỒNG HÀNH
+              </div>
+              <h1 className="font-display text-2xl sm:text-4xl font-bold text-[#1F1E1C] mt-1">
+                Đồng hành cùng bạn
+              </h1>
+              <p className="text-sm font-medium text-[#4E4A42] mt-1">
+                Phòng tư vấn ảo tương tác, đặt lịch gặp giáo viên và xem bộ tài liệu hướng dẫn.
+              </p>
+            </div>
+          </div>
 
-        <div className="flex items-center bg-white p-1 rounded-xl border border-[#E2DDD3] self-start sm:self-auto">
-          <button
-            type="button"
-            onClick={() => setActiveTab('rooms')}
-            className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
-              activeTab === 'rooms'
-                ? 'bg-[#2E5A44] text-white'
-                : 'text-[#5C5850] hover:text-[#242422]'
-            }`}
-          >
-            Phòng tư vấn ảo
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('schedule')}
-            className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
-              activeTab === 'schedule'
-                ? 'bg-[#2E5A44] text-white'
-                : 'text-[#5C5850] hover:text-[#242422]'
-            }`}
-          >
-            Lịch tư vấn & Tài liệu
-          </button>
+          <div className="flex items-center bg-white p-1.5 rounded-xl border border-[#DDD4C3] self-start lg:self-auto shrink-0">
+            <button
+              type="button"
+              onClick={() => setActiveTab('rooms')}
+              className={`px-3.5 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
+                activeTab === 'rooms'
+                  ? 'bg-[#4B6E28] text-white shadow-xs'
+                  : 'text-[#4E4A42] hover:text-[#1F1E1C]'
+              }`}
+            >
+              Phòng tư vấn ảo
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('schedule')}
+              className={`px-3.5 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
+                activeTab === 'schedule'
+                  ? 'bg-[#4B6E28] text-white shadow-xs'
+                  : 'text-[#4E4A42] hover:text-[#1F1E1C]'
+              }`}
+            >
+              Lịch tư vấn & Tài liệu
+            </button>
+          </div>
         </div>
       </header>
 
       {/* TAB 1: VIRTUAL ROOM */}
       {activeTab === 'rooms' && !activeRoom && (
         <div className="space-y-4">
-          <div className="p-4 rounded-xl bg-white border border-[#EAE7E1] text-xs text-[#68645D]">
+          <div className="p-4 rounded-xl bg-white border border-[#DDD4C3] text-xs font-medium text-[#4E4A42]">
             Trong bản trình diễn này, các phòng tư vấn hoạt động qua hội thoại tương tác với nhân vật cố vấn mô phỏng (
             {aiStatus.geminiConfigured
               ? 'kết nối Gemini AI theo ngữ cảnh hồ sơ'
@@ -115,43 +138,48 @@ export function SupportView() {
             {VIRTUAL_ROOMS.map((room) => (
               <article
                 key={room.id}
-                className="bg-white border border-[#EAE7E1] rounded-2xl p-6 flex flex-col justify-between space-y-5"
+                className="bg-white border border-[#DDD4C3] rounded-2xl overflow-hidden flex flex-col justify-between shadow-[0_4px_18px_-8px_rgba(31,30,28,0.1)]"
               >
-                <div className="flex items-start gap-4">
-                  <div className="w-16 h-16 rounded-xl overflow-hidden border border-[#EAE7E1] bg-[#F7F5F0] shrink-0">
-                    <img
-                      src={room.advisorAvatar}
-                      alt={room.advisorName}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="min-w-0 space-y-1">
-                    <div className="text-xs text-[#758B72] font-medium">{room.topic}</div>
-                    <h2 className="font-display text-lg font-semibold text-[#292927]">
-                      {room.title}
-                    </h2>
-                    <div className="text-xs text-[#68645D]">
-                      {room.advisorName} · {room.advisorRole}
+                <div className="h-1.5 w-full bg-[#4B6E28]" />
+                <div className="p-6 flex flex-col justify-between flex-1 space-y-5">
+                  <div className="flex items-start gap-4">
+                    <div className="w-16 h-16 rounded-xl overflow-hidden border border-[#DDD4C3] bg-[#FAF6EE] shrink-0">
+                      <img
+                        src={room.advisorAvatar}
+                        alt={room.advisorName}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0 space-y-1">
+                      <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#4B6E28]">
+                        {room.topic}
+                      </div>
+                      <h2 className="font-display text-xl font-bold text-[#1F1E1C] leading-snug">
+                        {room.title}
+                      </h2>
+                      <div className="text-xs font-semibold text-[#4E4A42]">
+                        {room.advisorName} · {room.advisorRole}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <p className="text-xs text-[#68645D] leading-relaxed line-clamp-2">
-                  “{room.welcomeMessage}”
-                </p>
+                  <p className="text-xs text-[#4E4A42] leading-relaxed line-clamp-2">
+                    “{room.welcomeMessage}”
+                  </p>
 
-                <div className="pt-3 border-t border-[#EAE7E1] flex items-center justify-between gap-2">
-                  <span className="text-xs text-[#68645D]">
-                    {room.documents.length} tài liệu đính kèm
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setActiveRoomId(room.id)}
-                    className="px-4 py-2 bg-[#C8433B] hover:bg-[#A8322B] text-white text-xs font-medium rounded-lg transition-colors shadow-xs"
-                  >
-                    Vào phòng tư vấn
-                  </button>
+                  <div className="pt-3 border-t border-[#DDD4C3] flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-[#4B6E28]">
+                      {room.documents.length} tài liệu đính kèm
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setActiveRoomId(room.id)}
+                      className="px-4 py-2 bg-[#C8433B] hover:bg-[#A32F28] text-white text-xs font-bold rounded-lg transition-colors shadow-xs"
+                    >
+                      Vào phòng tư vấn
+                    </button>
+                  </div>
                 </div>
               </article>
             ))}

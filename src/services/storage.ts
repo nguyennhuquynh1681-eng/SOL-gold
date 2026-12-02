@@ -8,6 +8,9 @@ import {
 const ACCOUNTS_KEY = 'smart_unichoice_accounts_v1';
 const ACTIVE_USER_KEY = 'smart_unichoice_active_user_v1';
 const WORKSPACE_PREFIX = 'smart_unichoice_workspace_v1_';
+const TOUR_FIRST_LOGIN_SYNC_KEY = 'smart_unichoice_tour_first_login_v2';
+const GUEST_DEFAULT_SYNC_KEY = 'smart_unichoice_guest_default_v1';
+export const GUEST_USER_ID = 'guest';
 
 export async function hashPassword(password: string, salt: string): Promise<string> {
   const encoder = new TextEncoder();
@@ -87,13 +90,23 @@ export function createDefaultWorkspace(userId: string, fullName: string): UserWo
   };
 }
 
+export function createGuestWorkspace(): UserWorkspaceData {
+  return {
+    ...createDefaultWorkspace(GUEST_USER_ID, 'bạn'),
+    onboardingCompleted: true,
+    onboardingStep: 5,
+    productTourStatus: 'completed',
+    productTourStep: 0,
+  };
+}
+
 function buildDemoAccount1Workspace(userId: string): UserWorkspaceData {
   return {
     userId,
     onboardingCompleted: true,
     onboardingStep: 5,
-    productTourStatus: 'completed',
-    productTourStep: 8,
+    productTourStatus: 'unseen',
+    productTourStep: 0,
     profile: {
       fullName: 'Nguyễn Minh Anh',
       grade: 'Lớp 12A1',
@@ -406,6 +419,11 @@ export class LocalStorageRepository {
     if (this.initialized) return;
     this.initialized = true;
 
+    if (!localStorage.getItem(GUEST_DEFAULT_SYNC_KEY)) {
+      localStorage.setItem(GUEST_DEFAULT_SYNC_KEY, '1');
+      localStorage.removeItem(ACTIVE_USER_KEY);
+    }
+
     const existing = this.getAccounts();
     if (existing.length > 0) {
       let migrated = false;
@@ -418,6 +436,13 @@ export class LocalStorageRepository {
       });
       if (migrated) {
         localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(updated));
+      }
+      if (!localStorage.getItem(TOUR_FIRST_LOGIN_SYNC_KEY)) {
+        localStorage.setItem(TOUR_FIRST_LOGIN_SYNC_KEY, '1');
+        const ws1 = this.getWorkspace('user-demo-minhanh', 'Nguyễn Minh Anh');
+        if (ws1.productTourStatus === 'completed') {
+          this.saveWorkspace({ ...ws1, productTourStatus: 'unseen', productTourStep: 0 });
+        }
       }
       return;
     }
@@ -518,7 +543,9 @@ export class LocalStorageRepository {
     await this.ensureSeeded();
     const normalized = emailOrUsername.trim().toLowerCase();
     const accounts = this.getAccounts();
-    const found = accounts.find((a) => a.email.toLowerCase() === normalized);
+    const byEmail = accounts.find((a) => a.email.toLowerCase() === normalized);
+    const nameMatches = accounts.filter((a) => a.fullName.toLowerCase() === normalized);
+    const found = byEmail ?? (nameMatches.length === 1 ? nameMatches[0] : undefined);
     if (!found) {
       return { ok: false, error: 'Không tìm thấy tài khoản này.' };
     }
@@ -569,6 +596,26 @@ export class LocalStorageRepository {
       return parsed;
     } catch {
       return createDefaultWorkspace(userId, fallbackName);
+    }
+  }
+
+  getGuestWorkspace(): UserWorkspaceData {
+    try {
+      const raw = localStorage.getItem(`${WORKSPACE_PREFIX}${GUEST_USER_ID}`);
+      if (!raw) {
+        const fresh = createGuestWorkspace();
+        this.saveWorkspace(fresh);
+        return fresh;
+      }
+      const parsed = JSON.parse(raw) as UserWorkspaceData;
+      return {
+        ...createGuestWorkspace(),
+        ...parsed,
+        userId: GUEST_USER_ID,
+        onboardingCompleted: true,
+      };
+    } catch {
+      return createGuestWorkspace();
     }
   }
 

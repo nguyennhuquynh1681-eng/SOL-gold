@@ -1,20 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --bg-ivory: #F7F5F0;
-  --bg-sidebar: #FBF9F4;
+  --bg-ivory: #EFE8DA;
+  --bg-sidebar: #FAF6EE;
   --surface-white: #FFFFFF;
-  --surface-tint: #F1EDE4;
-  --border-warm: #E1DCD0;
-  --text-muted: #8A857B;
-  --text-secondary: #59554D;
-  --text-charcoal: #242422;
+  --surface-tint: #F5EFE3;
+  --border-warm: #DDD4C3;
+  --text-muted: #767065;
+  --text-secondary: #4E4A42;
+  --text-charcoal: #1F1E1C;
+
+  /* Section Signature Colors (Mid-Century Retro Editorial) */
   --accent-red: #C8433B;
-  --accent-red-hover: #A8322B;
-  --accent-red-soft: #FAE8E5;
-  --accent-sage: #6A8D73;
-  --accent-green-deep: #2E5A44;
-  --accent-green-soft: #E3EFE6;
+  --accent-red-hover: #A32F28;
+  --accent-red-soft: #FCE9E6;
+
+  --accent-sage: #1E6B4B;
+  --accent-green-deep: #144D35;
+  --accent-green-soft: #E0F2EA;
+
+  --accent-ochre: #C26D18;
+  --accent-ochre-deep: #8C4B0C;
+  --accent-ochre-soft: #FDF1DC;
+
+  --accent-cobalt: #1B5E80;
+  --accent-cobalt-deep: #11415A;
+  --accent-cobalt-soft: #E0EFF7;
+
+  --accent-plum: #853459;
+  --accent-plum-deep: #5E213D;
+  --accent-plum-soft: #F6E5EE;
+
+  --accent-moss: #4B6E28;
+  --accent-moss-deep: #334C1A;
+  --accent-moss-soft: #EAF3DF;
 }
 
 @layer base {
@@ -28,6 +47,11 @@
 
   body {
     background-color: var(--bg-ivory);
+    background-image:
+      radial-gradient(circle at 12% 14%, rgba(200, 67, 59, 0.08) 0%, transparent 38%),
+      radial-gradient(circle at 88% 18%, rgba(30, 107, 75, 0.08) 0%, transparent 36%),
+      radial-gradient(circle at 75% 86%, rgba(194, 109, 24, 0.07) 0%, transparent 40%);
+    background-attachment: fixed;
     color: var(--text-charcoal);
     margin: 0;
   }
@@ -58,12 +82,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D8D3C9;
+  background: #CFC5B4;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9B978F;
+  background: #9B907E;
 }
 
 @media (prefers-reduced-motion: reduce) {

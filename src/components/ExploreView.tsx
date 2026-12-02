@@ -109,39 +109,60 @@ export function ExploreView() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#EAE7E1] pb-5">
-        <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#292927]">
-            Khám phá ngành học
-          </h1>
-          <p className="text-sm text-[#68645D] mt-1">
-            Tìm hiểu bản chất ngành học, thu hẹp về 2–5 ngành cân nhắc và xem lộ trình nghề nghiệp thực tế.
-          </p>
-        </div>
+      <header className="bg-white border border-[#DDD4C3] rounded-2xl overflow-hidden shadow-[0_6px_24px_-12px_rgba(31,30,28,0.1)]">
+        <div className="h-2 w-full bg-[#C26D18]" />
+        <div className="p-6 sm:p-7 bg-[#FDF1DC]/60 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="flex items-center gap-5">
+            <svg
+              width="76"
+              height="76"
+              viewBox="0 0 76 76"
+              fill="none"
+              aria-hidden="true"
+              className="hidden sm:block shrink-0"
+            >
+              <rect x="2" y="2" width="72" height="72" rx="18" fill="#FFFFFF" stroke="#E8C58E" strokeWidth="1.5" />
+              <circle cx="38" cy="38" r="22" fill="#FDF1DC" stroke="#C26D18" strokeWidth="1.8" />
+              <path d="M38 20L44 38L38 56L32 38L38 20Z" fill="#C26D18" />
+              <circle cx="38" cy="38" r="5" fill="#1E6B4B" stroke="#FFFFFF" strokeWidth="2" />
+            </svg>
+            <div>
+              <div className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#C26D18]">
+                CHẶNG 02 · KHÁM PHÁ & THU HẸP
+              </div>
+              <h1 className="font-display text-2xl sm:text-4xl font-bold text-[#1F1E1C] mt-1">
+                Khám phá ngành học
+              </h1>
+              <p className="text-sm font-medium text-[#4E4A42] mt-1">
+                Lọc nhanh theo tổ hợp, học phí và xem Bản đồ nghề nghiệp thực tế sau tốt nghiệp.
+              </p>
+            </div>
+          </div>
 
-        <div className="flex items-center bg-white p-1 rounded-xl border border-[#E2DDD3] self-start sm:self-auto">
-          <button
-            type="button"
-            onClick={() => setActiveTab('library')}
-            className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
-              activeTab === 'library'
-                ? 'bg-[#2F523A] text-white'
-                : 'text-[#5C5850] hover:text-[#242422]'
-            }`}
-          >
-            Thư viện ngành học
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('pathway')}
-            className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
-              activeTab === 'pathway'
-                ? 'bg-[#2F523A] text-white'
-                : 'text-[#5C5850] hover:text-[#242422]'
-            }`}
-          >
-            Bản đồ nghề nghiệp
-          </button>
+          <div className="flex items-center bg-white p-1.5 rounded-xl border border-[#DDD4C3] self-start lg:self-auto shrink-0">
+            <button
+              type="button"
+              onClick={() => setActiveTab('library')}
+              className={`px-3.5 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
+                activeTab === 'library'
+                  ? 'bg-[#C26D18] text-white shadow-xs'
+                  : 'text-[#4E4A42] hover:text-[#1F1E1C]'
+              }`}
+            >
+              Thư viện ngành học
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('pathway')}
+              className={`px-3.5 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
+                activeTab === 'pathway'
+                  ? 'bg-[#C26D18] text-white shadow-xs'
+                  : 'text-[#4E4A42] hover:text-[#1F1E1C]'
+              }`}
+            >
+              Bản đồ nghề nghiệp
+            </button>
+          </div>
         </div>
       </header>
 
@@ -272,86 +293,102 @@ export function ExploreView() {
                 return (
                   <article
                     key={major.id}
-                    className={`bg-white border rounded-2xl p-6 flex flex-col justify-between space-y-4 shadow-[0_2px_12px_-6px_rgba(36,36,34,0.08)] transition-colors ${
-                      isSaved ? 'border-[#627E5E]' : 'border-[#E2DDD3]'
+                    className={`bg-white border rounded-2xl overflow-hidden flex flex-col justify-between shadow-[0_4px_18px_-8px_rgba(31,30,28,0.1)] transition-colors ${
+                      isSaved ? 'border-[#1E6B4B]' : 'border-[#DDD4C3]'
                     }`}
                   >
-                    <div className="space-y-2.5">
-                      {/* Icon-anchored metadata (zero-pill discipline) */}
-                      <div className="text-xs text-[#59554D] flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                        <span className="inline-flex items-center gap-1">
-                          <Layers className="w-3.5 h-3.5 text-[#6A8D73]" />
-                          <span>{major.group}</span>
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="inline-flex items-center gap-1">
-                          <BookOpen className="w-3.5 h-3.5 text-[#2E5A44]" />
-                          <span>{major.subjectCombos.join(', ')}</span>
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="inline-flex items-center gap-1">
-                          <Wallet className="w-3.5 h-3.5 text-[#C8433B]" />
-                          <span>{major.studyCondition}</span>
-                        </span>
-                      </div>
-
-                      <h2 className="font-display text-xl font-semibold text-[#292927]">
-                        {major.name}
-                      </h2>
-
-                      <p className="text-sm text-[#68645D] leading-relaxed line-clamp-3">
-                        {major.intro}
-                      </p>
-
-                      <div className="pt-1 text-xs text-[#405B46] font-medium">
-                        {computeMatchNote(major)}
-                      </div>
-                    </div>
-
-                    <div className="pt-4 border-t border-[#EAE7E1] flex items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedMajor(major)}
-                        className="px-3.5 py-2 text-xs font-medium border border-[#EAE7E1] hover:border-[#292927] text-[#292927] rounded-lg transition-colors"
-                      >
-                        Xem chi tiết
-                      </button>
-
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setPathwayMajorId(major.id);
-                            setSelectedNodeId(null);
-                            setActiveTab('pathway');
-                          }}
-                          className="px-3 py-2 text-xs font-medium text-[#68645D] hover:text-[#292927] inline-flex items-center gap-1"
-                        >
-                          <GitBranch className="w-3.5 h-3.5" />
-                          <span>Lộ trình</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => toggleShortlistMajor(major.id)}
-                          className={`px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors inline-flex items-center gap-1.5 ${
-                            isSaved
-                              ? 'bg-[#2F523A] border-[#2F523A] text-white'
-                              : 'bg-white border-[#E2DDD3] hover:border-[#2F523A] text-[#242422]'
-                          }`}
-                        >
-                          {isSaved ? (
-                            <>
-                              <BookmarkCheck className="w-3.5 h-3.5" />
-                              <span>Đã lưu</span>
-                            </>
-                          ) : (
-                            <>
-                              <Bookmark className="w-3.5 h-3.5" />
-                              <span>Cân nhắc</span>
-                            </>
+                    <div className={`h-1.5 w-full ${isSaved ? 'bg-[#1E6B4B]' : 'bg-[#C26D18]'}`} />
+                    <div className="p-6 flex flex-col justify-between flex-1 space-y-4">
+                      <div className="space-y-2.5">
+                        {/* Scannable uppercase group kicker */}
+                        <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-wider text-[#C26D18]">
+                          <span className="inline-flex items-center gap-1.5">
+                            <Layers className="w-3.5 h-3.5" />
+                            <span>{major.group}</span>
+                          </span>
+                          {isSaved && (
+                            <span className="text-[#1E6B4B] font-extrabold">· ĐANG CÂN NHẮC</span>
                           )}
+                        </div>
+
+                        <h2 className="font-display text-2xl font-bold text-[#1F1E1C] leading-snug">
+                          {major.name}
+                        </h2>
+
+                        {/* Scannable 2-fact key grid */}
+                        <div className="grid grid-cols-2 gap-2.5 pt-1">
+                          <div className="bg-[#FAF6EE] border border-[#DDD4C3] rounded-xl px-3 py-2">
+                            <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#767065]">
+                              TỔ HỢP CHÍNH
+                            </div>
+                            <div className="text-xs font-mono-num font-bold text-[#1F1E1C] mt-0.5 truncate">
+                              {major.subjectCombos.join(', ')}
+                            </div>
+                          </div>
+                          <div className="bg-[#FAF6EE] border border-[#DDD4C3] rounded-xl px-3 py-2">
+                            <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#767065]">
+                              HỌC PHÍ DỰ KIẾN
+                            </div>
+                            <div className="text-xs font-bold text-[#C8433B] mt-0.5 truncate">
+                              {major.studyCondition.replace(/^[^(]+\(([^)]+)\)$/, '$1')}
+                            </div>
+                          </div>
+                        </div>
+
+                        <p className="text-sm text-[#4E4A42] leading-relaxed line-clamp-2">
+                          {major.intro}
+                        </p>
+
+                        <div className="text-xs text-[#1E6B4B] font-bold">
+                          {computeMatchNote(major)}
+                        </div>
+                      </div>
+
+                      <div className="pt-4 border-t border-[#DDD4C3] flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedMajor(major)}
+                          className="px-3.5 py-2 text-xs font-bold border border-[#DDD4C3] hover:border-[#C26D18] text-[#1F1E1C] rounded-lg transition-colors"
+                        >
+                          Xem chi tiết
                         </button>
+
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setPathwayMajorId(major.id);
+                              setSelectedNodeId(null);
+                              setActiveTab('pathway');
+                            }}
+                            className="px-3 py-2 text-xs font-bold text-[#4E4A42] hover:text-[#C26D18] inline-flex items-center gap-1"
+                          >
+                            <GitBranch className="w-3.5 h-3.5" />
+                            <span>Lộ trình</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => toggleShortlistMajor(major.id)}
+                            className={`px-3.5 py-2 text-xs font-bold rounded-lg border transition-colors inline-flex items-center gap-1.5 ${
+                              isSaved
+                                ? 'bg-[#1E6B4B] border-[#1E6B4B] text-white'
+                                : 'bg-white border-[#DDD4C3] hover:border-[#C26D18] text-[#1F1E1C]'
+                            }`}
+                          >
+                            {isSaved ? (
+                              <>
+                                <BookmarkCheck className="w-3.5 h-3.5" />
+                                <span>Đã lưu</span>
+                              </>
+                            ) : (
+                              <>
+                                <Bookmark className="w-3.5 h-3.5" />
+                                <span>Cân nhắc</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </article>

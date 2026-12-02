@@ -25,6 +25,8 @@ interface WorkspaceContextValue {
   aiStatus: AIStatus;
   chatOpen: boolean;
   setChatOpen: (open: boolean) => void;
+  authOpen: boolean;
+  setAuthOpen: (open: boolean) => void;
 
   // Auth
   login: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
@@ -92,6 +94,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     model: 'gemini-4-hydrogen',
   });
   const [chatOpen, setChatOpen] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
   const [tourDrawerOpen, setTourDrawerOpen] = useState(false);
 
   useEffect(() => {
@@ -107,6 +110,8 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       setActiveAccount(foundAccount);
       if (foundAccount) {
         setWorkspace(storageRepo.getWorkspace(foundAccount.id, foundAccount.fullName));
+      } else {
+        setWorkspace(storageRepo.getGuestWorkspace());
       }
       setReady(true);
 
@@ -182,6 +187,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     setWorkspace(storageRepo.getWorkspace(res.account.id, res.account.fullName));
     setActiveNav('home');
     setChatOpen(false);
+    setAuthOpen(false);
     return { ok: true };
   };
 
@@ -193,6 +199,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     setWorkspace(storageRepo.getWorkspace(res.account.id, res.account.fullName));
     setActiveNav('home');
     setChatOpen(false);
+    setAuthOpen(false);
     return { ok: true };
   };
 
@@ -203,13 +210,16 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     setWorkspace(storageRepo.getWorkspace(account.id, account.fullName));
     setActiveNav('home');
     setChatOpen(false);
+    setAuthOpen(false);
   };
 
   const logout = () => {
     storageRepo.setActiveUserId(null);
     setActiveAccount(null);
-    setWorkspace(null);
+    setWorkspace(storageRepo.getGuestWorkspace());
+    setActiveNav('home');
     setChatOpen(false);
+    setAuthOpen(false);
   };
 
   const setOnboardingStep = (step: number) => {
@@ -570,6 +580,8 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         aiStatus,
         chatOpen,
         setChatOpen,
+        authOpen,
+        setAuthOpen,
         login,
         register,
         switchAccount,

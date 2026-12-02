@@ -17,21 +17,21 @@ import { UniChoiceChatWidget } from './components/UniChoiceChatWidget';
 import { ProductTour } from './components/ProductTour';
 
 function SmartUniChoiceRouter() {
-  const { ready, activeAccount, workspace, activeNav } = useWorkspace();
+  const { ready, activeAccount, workspace, activeNav, authOpen } = useWorkspace();
 
-  if (!ready) {
+  if (!ready || !workspace) {
     return (
-      <div className="min-h-screen bg-[#F7F5F0] flex items-center justify-center text-sm text-[#59554D]">
+      <div className="min-h-screen bg-[#EFE8DA] flex items-center justify-center text-sm font-medium text-[#4E4A42]">
         Đang tải không gian học tập...
       </div>
     );
   }
 
-  if (!activeAccount || !workspace) {
+  if (authOpen) {
     return <AuthScreen />;
   }
 
-  if (!workspace.onboardingCompleted) {
+  if (activeAccount && !workspace.onboardingCompleted) {
     return <OnboardingFlow />;
   }
 

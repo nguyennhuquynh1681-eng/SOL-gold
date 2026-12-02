@@ -24,6 +24,8 @@ interface TourStepConfig {
   navSection?: NavSection;
   needsSidebar?: boolean;
   icon: React.ComponentType<{ className?: string }>;
+  accentColor: string;
+  softBg: string;
 }
 
 const TOUR_STEPS: TourStepConfig[] = [
@@ -36,6 +38,8 @@ const TOUR_STEPS: TourStepConfig[] = [
     navSection: 'home',
     needsSidebar: true,
     icon: Sparkles,
+    accentColor: '#C8433B',
+    softBg: '#FCE9E6',
   },
   {
     id: 'dashboard',
@@ -46,6 +50,8 @@ const TOUR_STEPS: TourStepConfig[] = [
     navSection: 'home',
     needsSidebar: true,
     icon: Home,
+    accentColor: '#C8433B',
+    softBg: '#FCE9E6',
   },
   {
     id: 'profile',
@@ -56,6 +62,8 @@ const TOUR_STEPS: TourStepConfig[] = [
     navSection: 'profile',
     needsSidebar: true,
     icon: User,
+    accentColor: '#1E6B4B',
+    softBg: '#E0F2EA',
   },
   {
     id: 'explore',
@@ -66,6 +74,8 @@ const TOUR_STEPS: TourStepConfig[] = [
     navSection: 'explore',
     needsSidebar: true,
     icon: Compass,
+    accentColor: '#C26D18',
+    softBg: '#FDF1DC',
   },
   {
     id: 'admission-lab',
@@ -76,6 +86,8 @@ const TOUR_STEPS: TourStepConfig[] = [
     navSection: 'admission-lab',
     needsSidebar: true,
     icon: FlaskConical,
+    accentColor: '#1B5E80',
+    softBg: '#E0EFF7',
   },
   {
     id: 'decision-journal',
@@ -86,6 +98,8 @@ const TOUR_STEPS: TourStepConfig[] = [
     navSection: 'journal',
     needsSidebar: true,
     icon: BookOpen,
+    accentColor: '#853459',
+    softBg: '#F6E5EE',
   },
   {
     id: 'support',
@@ -96,6 +110,8 @@ const TOUR_STEPS: TourStepConfig[] = [
     navSection: 'support',
     needsSidebar: true,
     icon: MessageSquareHeart,
+    accentColor: '#4B6E28',
+    softBg: '#EAF3DF',
   },
   {
     id: 'ai-chat',
@@ -105,6 +121,8 @@ const TOUR_STEPS: TourStepConfig[] = [
     targetSelector: '[data-tour="ai-chat"]',
     needsSidebar: false,
     icon: MessageCircle,
+    accentColor: '#1E6B4B',
+    softBg: '#E0F2EA',
   },
   {
     id: 'complete',
@@ -115,6 +133,8 @@ const TOUR_STEPS: TourStepConfig[] = [
     navSection: 'home',
     needsSidebar: false,
     icon: Check,
+    accentColor: '#1E6B4B',
+    softBg: '#E0F2EA',
   },
 ];
 
@@ -164,14 +184,17 @@ export function ProductTour() {
   const stepIndex = Math.min(Math.max(rawStep, 0), TOUR_STEPS.length - 1);
   const currentStep = TOUR_STEPS[stepIndex];
 
-  const measureTarget = useCallback(() => {
-    if (!isTourActive) return;
+  const measureTarget = useCallback((shouldScroll = false) => {
+    if (!isTourActive) return false;
     setViewport({ w: window.innerWidth, h: window.innerHeight });
 
     const el = findVisibleTarget(currentStep.targetSelector);
     if (!el) {
       setSpotRect(null);
-      return;
+      return false;
+    }
+    if (shouldScroll) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
     }
     const r = el.getBoundingClientRect();
     const pad = 6;
@@ -181,9 +204,10 @@ export function ProductTour() {
       width: r.width + pad * 2,
       height: r.height + pad * 2,
     });
+    return true;
   }, [isTourActive, currentStep.targetSelector]);
 
-  // Synchronize page navigation, mobile drawer, and measure loop
+  // Synchronize page navigation, mobile drawer, and wait safely for target DOM elements
   useEffect(() => {
     if (!isTourActive) return;
 
@@ -199,25 +223,39 @@ export function ProductTour() {
       setTourDrawerOpen(false);
     }
 
-    // Measure immediately and after layout settles
-    measureTarget();
-    const t1 = setTimeout(measureTarget, 80);
-    const t2 = setTimeout(measureTarget, 240);
+    const foundNow = measureTarget(true);
+    const t1 = setTimeout(() => measureTarget(true), 80);
+    const t2 = setTimeout(() => measureTarget(false), 240);
+    const t3 = setTimeout(() => measureTarget(false), 480);
 
-    window.addEventListener('resize', measureTarget);
-    window.addEventListener('scroll', measureTarget, true);
+    let observer: MutationObserver | null = null;
+    if (!foundNow && currentStep.targetSelector) {
+      observer = new MutationObserver(() => {
+        if (measureTarget(true)) {
+          observer?.disconnect();
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+
+    const onViewportChange = () => measureTarget(false);
+    window.addEventListener('resize', onViewportChange);
+    window.addEventListener('scroll', onViewportChange, true);
 
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
-      window.removeEventListener('resize', measureTarget);
-      window.removeEventListener('scroll', measureTarget, true);
+      clearTimeout(t3);
+      observer?.disconnect();
+      window.removeEventListener('resize', onViewportChange);
+      window.removeEventListener('scroll', onViewportChange, true);
     };
   }, [
     isTourActive,
     stepIndex,
     currentStep.navSection,
     currentStep.needsSidebar,
+    currentStep.targetSelector,
     measureTarget,
     setActiveNav,
     setChatOpen,
@@ -357,12 +395,13 @@ export function ProductTour() {
       {spotRect && (
         <div
           aria-hidden="true"
-          className="fixed pointer-events-none rounded-[14px] ring-2 ring-[#C8433B] shadow-[0_0_0_4px_rgba(255,255,255,0.85)] transition-all duration-200"
+          className="fixed pointer-events-none rounded-[14px] transition-all duration-200"
           style={{
             top: spotRect.top,
             left: spotRect.left,
             width: spotRect.width,
             height: spotRect.height,
+            boxShadow: `0 0 0 3px ${currentStep.accentColor}, 0 0 0 6px rgba(255,255,255,0.88)`,
           }}
         />
       )}
@@ -370,25 +409,31 @@ export function ProductTour() {
       {/* Floating Tour Card */}
       <div
         style={getPopoverStyle()}
-        className="fixed z-[75] bg-white border border-[#E1DCD0] rounded-2xl shadow-2xl overflow-hidden transition-all duration-200"
+        className="fixed z-[75] bg-white border border-[#DDD4C3] rounded-2xl shadow-2xl overflow-hidden transition-all duration-200"
       >
-        {/* Top Retro Red Accent Line */}
-        <div className="h-1.5 w-full bg-[#C8433B]" />
+        {/* Top Signature Accent Line */}
+        <div className="h-2 w-full" style={{ backgroundColor: currentStep.accentColor }} />
 
         <div className="p-5 sm:p-6 space-y-4">
           {/* Header Row */}
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-[#E3EFE6] text-[#2E5A44] flex items-center justify-center shrink-0">
-                <Icon className="w-4 h-4" />
+              <div
+                style={{ backgroundColor: currentStep.softBg, color: currentStep.accentColor }}
+                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+              >
+                <Icon className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <div className="text-xs font-mono-num font-semibold text-[#C8433B]">
-                  Bước {stepIndex + 1}/{TOUR_STEPS.length}
+                <div
+                  style={{ color: currentStep.accentColor }}
+                  className="text-[11px] font-mono-num font-extrabold uppercase tracking-wider"
+                >
+                  BƯỚC {stepIndex + 1}/{TOUR_STEPS.length}
                 </div>
                 <h2
                   id="product-tour-title"
-                  className="font-display text-lg font-semibold text-[#242422] leading-snug"
+                  className="font-display text-lg font-bold text-[#1F1E1C] leading-snug"
                 >
                   {currentStep.title}
                 </h2>
@@ -399,41 +444,50 @@ export function ProductTour() {
               type="button"
               onClick={handleClose}
               aria-label="Đóng hướng dẫn sử dụng"
-              className="p-1.5 rounded-lg text-[#59554D] hover:text-[#242422] hover:bg-[#F7F5F0] transition-colors shrink-0"
+              className="p-1.5 rounded-lg text-[#4E4A42] hover:text-[#1F1E1C] hover:bg-[#FAF6EE] transition-colors shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Mini Progress Track */}
-          <div className="w-full h-1.5 bg-[#EFECE5] rounded-full overflow-hidden">
+          <div className="w-full h-2 bg-[#EFE8DA] rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#2E5A44] rounded-full transition-all duration-200"
-              style={{ width: `${((stepIndex + 1) / TOUR_STEPS.length) * 100}%` }}
+              className="h-full rounded-full transition-all duration-200"
+              style={{
+                width: `${((stepIndex + 1) / TOUR_STEPS.length) * 100}%`,
+                backgroundColor: currentStep.accentColor,
+              }}
             />
           </div>
 
           {/* Description */}
-          <p className="text-sm text-[#59554D] leading-relaxed">
+          <p className="text-sm font-medium text-[#4E4A42] leading-relaxed">
             {currentStep.description}
           </p>
 
           {/* Footer Navigation Controls */}
-          <div className="pt-3 border-t border-[#E1DCD0] flex items-center justify-between gap-2">
-            <button
-              type="button"
-              onClick={skipProductTour}
-              className="px-2.5 py-2 text-xs font-medium text-[#59554D] hover:text-[#C8433B] transition-colors whitespace-nowrap"
-            >
-              Bỏ qua
-            </button>
+          <div className="pt-3 border-t border-[#DDD4C3] flex flex-wrap items-center justify-between gap-2">
+            {!isLastStep ? (
+              <button
+                type="button"
+                onClick={skipProductTour}
+                className="px-2.5 py-2 text-xs font-bold text-[#4E4A42] hover:text-[#C8433B] transition-colors whitespace-nowrap"
+              >
+                Bỏ qua
+              </button>
+            ) : (
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#1E6B4B]">
+                Hoàn tất
+              </span>
+            )}
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 ml-auto">
               {stepIndex > 0 && (
                 <button
                   type="button"
                   onClick={handleBack}
-                  className="px-3 py-2 text-xs font-medium border border-[#E1DCD0] hover:border-[#2E5A44] text-[#242422] rounded-lg transition-colors inline-flex items-center gap-1 whitespace-nowrap"
+                  className="px-3 py-2 text-xs font-bold border border-[#DDD4C3] hover:border-[#1E6B4B] text-[#1F1E1C] rounded-lg transition-colors inline-flex items-center gap-1 whitespace-nowrap"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Quay lại</span>
@@ -443,13 +497,13 @@ export function ProductTour() {
               <button
                 type="button"
                 onClick={handleNext}
-                className={`px-4 py-2 text-xs font-medium text-white rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shadow-xs ${
+                className={`px-4 py-2 text-xs font-bold text-white rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shadow-xs ${
                   isLastStep
-                    ? 'bg-[#2E5A44] hover:bg-[#234735]'
-                    : 'bg-[#C8433B] hover:bg-[#A8322B]'
+                    ? 'bg-[#1E6B4B] hover:bg-[#144D35]'
+                    : 'bg-[#C8433B] hover:bg-[#A32F28]'
                 }`}
               >
-                <span>{isLastStep ? 'Hoàn tất · Bắt đầu khám phá' : 'Tiếp theo'}</span>
+                <span>{isLastStep ? 'Bắt đầu khám phá' : 'Tiếp theo'}</span>
                 {isLastStep ? (
                   <Check className="w-3.5 h-3.5" />
                 ) : (
